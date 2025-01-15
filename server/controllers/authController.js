@@ -12,7 +12,7 @@ exports.login = async (req, res) => {
         const payload = { user: { id: user.id } };
         jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: 3600 }, (err, token) => {
             if (err) throw err;
-            res.json({ token });
+            res.cookie("token", token, { httpOnly: true }).json({ msg: "Token sent" });
         });
     } catch (err) {
         console.error(err.message);
